@@ -1,0 +1,701 @@
+========================================================
+RunClassify  2026/12/8 18:10:16
+[REAL RUN] footprints will be copied and saved.
+Library dir: D:\Work\AD-library\
+MAX_PER_RUN=0
+========================================================
+--- source opened: ÌùÆ¬.PcbLib ---
+  [unmatched] -> 10-MISC-TEMP: T
+  [exists, skipped] T
+  [unmatched] -> 10-MISC-TEMP: BT
+  [exists, skipped] BT
+  [exists, skipped] M7
+  [exists, skipped] M4S
+  [exists, skipped] SIM
+  [exists, skipped] SMB
+  [exists, skipped] SMC
+  [exists, skipped] 3225
+  [unmatched] -> 10-MISC-TEMP: 357N
+  [exists, skipped] 357N
+  [unmatched] -> 10-MISC-TEMP: 5pÌùÆ¬
+  [exists, skipped] 5PÌùÆ¬
+  [exists, skipped] HDMI
+  [exists, skipped] MARK
+  [exists, skipped] SIM´ó
+  [exists, skipped] T-2P
+  [exists, skipped] TEST
+  [unmatched] -> 10-MISC-TEMP: Å¦¿Ûµç³Ø
+  [exists, skipped] Å¦¿Ûµç³Ø
+  [unmatched] -> 10-MISC-TEMP: 107DC
+  [exists, skipped] 107DC
+  [exists, skipped] SMB-1
+  [exists, skipped] USB-A
+  [exists, skipped] USB-V
+  [exists, skipped] X3225
+  [unmatched] -> 10-MISC-TEMP: À®°Èº¸½Ó×ù
+  [exists, skipped] À®°Èº¸½Ó×ù
+  [unmatched] -> 10-MISC-TEMP: ÌùÆ¬¶ú»ú×ù
+  [exists, skipped] ÌùÆ¬¶ú»ú×ù
+  [exists, skipped] 2520-L
+  [unmatched] -> 10-MISC-TEMP: BT_ANT
+  [exists, skipped] BT-ANT
+  [exists, skipped] F-1206
+  [unmatched] -> 10-MISC-TEMP: FC3004
+  [exists, skipped] FC3004
+  [exists, skipped] IPEX-1
+  [unmatched] -> 10-MISC-TEMP: JUKANG
+  [exists, skipped] JUKANG
+  [exists, skipped] MAX232
+  [exists, skipped] NR6028
+  [exists, skipped] RJ45Ä¸×ù
+  [exists, skipped] SMA-W1
+  [exists, skipped] SOT-23
+  [exists, skipped] T-4PIN
+  [exists, skipped] TFCARD
+  [exists, skipped] TO-252
+  [unmatched] -> 10-MISC-TEMP: ¾§Õñ2520
+  [exists, skipped] ¾§Õñ2520
+  [exists, skipped] 1.14IPS
+  [exists, skipped] ANT2051
+  [exists, skipped] CS8683H
+  [exists, skipped] D-BAV99
+  [exists, skipped] DFN1006
+  [exists, skipped] GSM-ANT
+  [exists, skipped] QUAD128
+  [exists, skipped] SGM8905
+  [exists, skipped] SOD-123
+  [exists, skipped] SOD-323
+  [exists, skipped] SOD-523
+  [exists, skipped] SOT23-3
+  [exists, skipped] SOT23-5
+  [exists, skipped] SOT23-8
+  [exists, skipped] SOT89-N
+  [exists, skipped] TEST-PT
+  [exists, skipped] USB-²àÁ¢Ê½
+  [exists, skipped] USON-10
+  [unmatched] -> 10-MISC-TEMP: îãµçÈÝ3528
+  [exists, skipped] îãµçÈÝ3528
+  [exists, skipped] 0603-3-C
+  [exists, skipped] 0603-CAP
+  [exists, skipped] 1010-LED
+  [exists, skipped] BGA56X10
+  [exists, skipped] CR1220-A
+  [exists, skipped] D-IN4148
+  [exists, skipped] DFN-2510
+  [exists, skipped] ESD-0402
+  [exists, skipped] FPC2.0-8
+  [exists, skipped] IND-0402
+  [exists, skipped] JUMPER-3
+  [exists, skipped] M.2-SLOT
+  [exists, skipped] MIC-0416
+  [unmatched] -> 10-MISC-TEMP: MUP-C791
+  [exists, skipped] MUP-C791
+  [exists, skipped] SOT-23-5
+  [exists, skipped] SOT-23-6
+  [exists, skipped] SOT23-3L
+  [exists, skipped] SOT363-6
+  [exists, skipped] TF-MICRO
+  [exists, skipped] TO-252-1
+  [exists, skipped] TO-263-2
+  [exists, skipped] TO-263-3
+  [exists, skipped] TSOT23-6
+  [exists, skipped] TSSOP-20
+  [unmatched] -> 10-MISC-TEMP: 0.87x0.61
+  [exists, skipped] 0.87X0.61
+  [unmatched] -> 10-MISC-TEMP: 1.0-6P-SH
+  [exists, skipped] 1.0-6P-SH
+  [exists, skipped] DDR3-204P
+  [exists, skipped] ESP32-12E
+  [exists, skipped] FPC1.0-10
+  [exists, skipped] NUP5120-D
+  [exists, skipped] RD05W3035
+  [exists, skipped] STC8G1K17
+  [exists, skipped] TEST-CORE
+  [exists, skipped] USB-SHORT
+  [unmatched] -> 10-MISC-TEMP: ¾§Õñ-32.768
+  [exists, skipped] ¾§Õñ-32.768
+  [exists, skipped] 0402-2-R-C
+  [exists, skipped] 3528T(B)-M
+  [exists, skipped] BMP280-LGA
+  [exists, skipped] MICRO-HDMI
+  [exists, skipped] PIC12-3.96
+  [exists, skipped] TO-263-5-6
+  [exists, skipped] TYPE-C-TOP
+  [unmatched] -> 10-MISC-TEMP: 0.87x0.61_2
+  [exists, skipped] 0.87X0.61-2
+  [exists, skipped] CS8683H-´øÉ¢ÈÈ
+  [exists, skipped] DCUP-SX1308
+  [exists, skipped] OSC-3225-4P
+  [exists, skipped] EQFP-144-0.5
+  [exists, skipped] XH2.54-LS-2P
+  [exists, skipped] XH2.54-LS-3P
+  [exists, skipped] XH2.54-LS-4P
+  [exists, skipped] XH2.54-LS-5P
+  [exists, skipped] XH2.54-LS-6P
+  [exists, skipped] XH2.54-LS-7P
+  [exists, skipped] XH2.54-LS-8P
+  [exists, skipped] XH2.54-LS-9P
+  [exists, skipped] XH2.54-WS-2P
+  [exists, skipped] XH2.54-WS-3P
+  [exists, skipped] XH2.54-WS-4P
+  [exists, skipped] XH2.54-WS-5P
+  [exists, skipped] XH2.54-WS-6P
+  [exists, skipped] XH2.54-WS-7P
+  [exists, skipped] XH2.54-WS-8P
+  [exists, skipped] XH2.54-WS-9P
+  [exists, skipped] MP1584EN-LF-Z
+  [exists, skipped] XH2.54-LS-10P
+  [exists, skipped] XH2.54-LS-11P
+  [exists, skipped] XH2.54-LS-12P
+  [exists, skipped] XH2.54-LS-13P
+  [exists, skipped] XH2.54-LS-14P
+  [exists, skipped] XH2.54-LS-15P
+  [exists, skipped] XH2.54-LS-16P
+  [exists, skipped] XH2.54-WS-10P
+  [exists, skipped] XH2.54-WS-11P
+  [exists, skipped] XH2.54-WS-12P
+  [exists, skipped] XH2.54-WS-13P
+  [exists, skipped] XH2.54-WS-14P
+  [exists, skipped] XH2.54-WS-15P
+  [exists, skipped] XH2.54-WS-16P
+  [exists, skipped] FI-SMD-0603-3P
+  [exists, skipped] FI-SMD-2.54-4P
+  [exists, skipped] FI-SMD-2.54-5P
+  [0-PAD]   -> 11-ARCHIVE: PCBComponent_1
+  [exists, skipped] PCBCOMPONENT-1
+  [0-PAD]   -> 11-ARCHIVE: PHB2.0-2*7-SMB
+  [exists, skipped] PHB2.0-2-7-SMB
+  [exists, skipped] TF-SMD-TF-115K
+  [exists, skipped] USB-SMD-TYPE-C
+  [exists, skipped] W25Q16JVSSIQTR
+  [unmatched] -> 10-MISC-TEMP: ¾§Õñ-25M_2.0*1.6
+  [exists, skipped] ¾§Õñ-25M-2.0-1.6
+  [exists, skipped] FPC0.5-2H-WS-6P
+  [exists, skipped] HDR2X4-2.0-180H
+  [0-PAD]   -> 11-ARCHIVE: MK-PMIC_RK805_2
+  [exists, skipped] MK-PMIC-RK805-2
+  [exists, skipped] SIM-SMD-SMN-304
+  [exists, skipped] SW-SMD-ST-1185S
+  [exists, skipped] ANT-F-1-2.4G-0.8
+  [exists, skipped] AUDIO-SMD-PJ-342
+  [exists, skipped] SDCW2012-2-900TF
+  [exists, skipped] SIM-SMD-SIM-024X
+  [exists, skipped] ANT-SMD-L3.2-W1.6
+  [exists, skipped] FC-135R-L3.2-W1.5
+  [exists, skipped] M.2-M-KEY-FINGERS
+  [exists, skipped] OSC-SMD-L3.2-W1.5
+  [exists, skipped] RELAY-TH-G6K-2F-Y
+  [exists, skipped] TF-SOCKET-SHORT
+  [exists, skipped] XFMR-SMD-H1102NLT
+  [exists, skipped] ANT-RAINSUN-AN5120
+  [DUPLICATE] -> 11-ARCHIVE: BT_ANT - duplicate
+  [exists, skipped] BT-ANT-DUPLICATE
+  [exists, skipped] HDMI-SMD-HDMI-019S
+  [exists, skipped] T-4P[0.35-1.5]-0.5
+  [exists, skipped] FPC0.5-2H-WS-30PNEW
+  [exists, skipped] SIM-SMD-SI27C-01200
+  [exists, skipped] TF-SMD-TF-021B-H265
+  [exists, skipped] AUDIO-SMD-CK3.5-20-1
+  [DUPLICATE] -> 11-ARCHIVE: IND_0402 - duplicate
+  [exists, skipped] IND-0402-DUPLICATE
+  [exists, skipped] MOD-RTL8723BS-MODULE
+  [DUPLICATE] -> 11-ARCHIVE: TO-263-5 - duplicate
+  [exists, skipped] TO-263-5-DUPLICATE
+  [exists, skipped] TRAN16-12R2X7X5R5-SM
+  [exists, skipped] TYPE-C-RECEPTACLE-2.0
+  [exists, skipped] USB-WIFI-BT-RTL8723BU
+  [exists, skipped] Y-SMD-4P-L3.2-W2.5-BL
+  [DUPLICATE] -> 11-ARCHIVE: MICRO HDMI - duplicate
+  [exists, skipped] MICRO-HDMI-DUPLICATE
+  [exists, skipped] USB-C-SMD-GT-USB-7060A
+  [exists, skipped] IPEX-SMD-BWIPX-3-001E-1
+  [exists, skipped] OSC-SMD-4P-L3.2-W2.5-BL
+  [exists, skipped] SW-SMD-LCK-TA020H38-2YL
+  [exists, skipped] USB-C-SMD-TYPE-C-31-M-12
+  [exists, skipped] CPU-ALLWINNER-H3-FPGA-347
+  [exists, skipped] SW-SMD-L4.7-W3.5-P3.35-EH
+  [exists, skipped] CONN-SMD-14P-PHD2.0-2X7PLT
+  [DUPLICATE] -> 11-ARCHIVE: ¾§Õñ-25M_2.0*1.6 - duplicate
+  [exists, skipped] ¾§Õñ-25M-2.0-1.6-DUPLICATE
+  [exists, skipped] CRYSTAL-SMD-4P-L2.0-W1.6-BL
+  [exists, skipped] SOD-123FL-L2.7-W1.8-LS3.8-BI
+  [exists, skipped] WQFN-40-L5.0-W5.0-P0.4-BL-EP
+  [exists, skipped] CRYSTAL-SMD-4P-L2.0-W1.6-BL-A
+  [exists, skipped] DFN2510-10-L2.5-W1.0-P0.50-BL
+  [exists, skipped] FPC-SMD-P0.50-40P-FGS-XJ-H2.0
+  [unmatched] -> 10-MISC-TEMP: SMD_14P-P2.00_ZX-PHB2.0-2-7PLT
+  [exists, skipped] SMD-14P-P2.00-ZX-PHB2.0-2-7PLT
+  [exists, skipped] CONN-SMD-60P-P0.35-JM67-F92600431
+  [exists, skipped] FBGA-153-L13.0-W11.5-P0.50-KLMAG1JETD-B041
+  [exists, skipped] KEY-SMD-4P-L5.1-W5.1-P3.70-LS6.5
+  [exists, skipped] SC-89-6-L1.6-W1.2-P0.50-LS1.6-BL
+  [DUPLICATE] -> 11-ARCHIVE: SOD-123FL_L2.7-W1.8-LS3.8-BI - duplicate
+  [exists, skipped] SOD-123FL-L2.7-W1.8-LS3.8-BI-DUPLICATE
+  [DUPLICATE] -> 11-ARCHIVE: SOD-123FL_L2.7-W1.8-LS3.8-BI - duplicate1
+  [exists, skipped] SOD-123FL-L2.7-W1.8-LS3.8-BI-DUPLICATE1
+  [exists, skipped] SOT-23-5-L3.0-W1.7-P0.95-LS2.8-BR
+--- source opened: ²å¼þ.PcbLib ---
+  [unmatched] -> 10-MISC-TEMP: RF
+  [exists, skipped] RF
+  [unmatched] -> 10-MISC-TEMP: 801
+  [exists, skipped] 801
+  [exists, skipped] USB
+  [exists, skipped] VR5
+  [unmatched] -> 10-MISC-TEMP: 10MM
+  [exists, skipped] 10MM
+  [exists, skipped] BUZZ
+  [exists, skipped] DB9F
+  [exists, skipped] EC11
+  [exists, skipped] KEY2
+  [exists, skipped] RJ45
+  [unmatched] -> 10-MISC-TEMP: °²×°¿×1
+  [exists, skipped] °²×°¿×1
+  [unmatched] -> 10-MISC-TEMP: °²×°¿×2
+  [exists, skipped] °²×°¿×2
+  [unmatched] -> 10-MISC-TEMP: °²×°¿×3
+  [exists, skipped] °²×°¿×3
+  [exists, skipped] AV4-W
+  [exists, skipped] DIP-4
+  [exists, skipped] DO-41
+  [unmatched] -> 10-MISC-TEMP: GFMB3
+  [exists, skipped] GFMB3
+  [exists, skipped] KONG2
+  [exists, skipped] RAC-6
+  [exists, skipped] SIP-9
+  [exists, skipped] USB-H
+  [exists, skipped] USB-V
+  [unmatched] -> 10-MISC-TEMP: ºìÍâ½ÓÊÕ¹Ü
+  [exists, skipped] ºìÍâ½ÓÊÕ¹Ü
+  [unmatched] -> 10-MISC-TEMP: 5532Ä£¿é
+  [exists, skipped] 5532Ä£¿é
+  [exists, skipped] BUZZER
+  [exists, skipped] DO-214
+  [exists, skipped] FUSE03
+  [exists, skipped] HC-49S
+  [unmatched] -> 10-MISC-TEMP: IF-DB9
+  [exists, skipped] IF-DB9
+  [exists, skipped] KONG21
+  [exists, skipped] LED3MM
+  [exists, skipped] LED5MM
+  [exists, skipped] USB-SL
+  [unmatched] -> 10-MISC-TEMP: UU10.5
+  [exists, skipped] UU10.5
+  [unmatched] -> 10-MISC-TEMP: 2W-20MM
+  [exists, skipped] 2W-20MM
+  [exists, skipped] HDR2X6H
+  [exists, skipped] KEY-6-6
+  [exists, skipped] KSD-01F
+  [exists, skipped] LED-G/R
+  [unmatched] -> 10-MISC-TEMP: M2_1°²×°¿×
+  [exists, skipped] M2-1°²×°¿×
+  [unmatched] -> 10-MISC-TEMP: SUPER_C
+  [exists, skipped] SUPER-C
+  [exists, skipped] T-1.6MM
+  [exists, skipped] 220V-PIN
+  [unmatched] -> 10-MISC-TEMP: 6½ÅÇá´¥°´¼ü´øµÆ
+  [exists, skipped] 6½ÅÇá´¥°´¼ü´øµÆ
+  [exists, skipped] HR91115A
+  [unmatched] -> 10-MISC-TEMP: IF-RAC-6
+  [exists, skipped] IF-RAC-6
+  [unmatched] -> 10-MISC-TEMP: IF-RAC-9
+  [exists, skipped] IF-RAC-9
+  [exists, skipped] KEY-3DIP
+  [exists, skipped] PJ325-BK
+  [exists, skipped] HR911105A
+  [exists, skipped] PTD902-20
+  [exists, skipped] SW-LC2255
+  [exists, skipped] TO-92-0.6
+  [exists, skipped] KEY6-6-5-W
+  [exists, skipped] MIC-2.3-10
+  [unmatched] -> 10-MISC-TEMP: MIC_PONENT
+  [exists, skipped] MIC-PONENT
+  [unmatched] -> 10-MISC-TEMP: B0303S-1WR3
+  [exists, skipped] B0303S-1WR3
+  [exists, skipped] EDG-3P-5.08
+  [unmatched] -> 10-MISC-TEMP: 8.5*8.5¿ª¹Ø-´øµÆ
+  [exists, skipped] 8.5-8.5¿ª¹Ø-´øµÆ
+  [exists, skipped] 2EDG5.08-3P-W
+  [exists, skipped] RJ45-TH-HY951180A
+  [exists, skipped] USB-A-TH-AF-SS-JB17.6
+  [exists, skipped] DB9-TH-DT10121-M5N3-4F
+  [DUPLICATE] -> 11-ARCHIVE: MIC-TH_BD4.0-P2.00-D0.4-L-FD - duplicate
+  [exists, skipped] MIC-TH-BD4.0-P2.00-D0.4-L-FD-DUPLICATE
+--- source opened: IDC×ù×Ó10-64PIN.PcbLib ---
+  [exists, skipped] IDC3-5-2
+  [exists, skipped] IDC3-6-2
+  [exists, skipped] IDC3-7-2
+  [exists, skipped] IDC3-8-2
+  [exists, skipped] IDC3-10-2
+  [exists, skipped] IDC3-13-2
+  [exists, skipped] IDC3-15-2
+  [exists, skipped] IDC3-17-2
+  [exists, skipped] IDC3-20-2
+  [exists, skipped] IDC3-25-2
+  [exists, skipped] IDC3-30-2
+  [exists, skipped] IDC3-32-2
+  [exists, skipped] IDC3-5-2-R
+  [exists, skipped] IDC3-6-2-R
+  [exists, skipped] IDC3-7-2-R
+  [exists, skipped] IDC3-8-2-R
+  [exists, skipped] IDC3-10-2-R
+  [exists, skipped] IDC3-13-2-R
+  [exists, skipped] IDC3-15-2-R
+  [exists, skipped] IDC3-17-2-R
+  [exists, skipped] IDC3-20-2-R
+  [exists, skipped] IDC3-25-2-R
+  [exists, skipped] IDC3-30-2-R
+  [exists, skipped] IDC3-32-2-R
+--- source opened: MX1.25.PcbLib ---
+  [exists, skipped] MX1.25-LI-2P
+  [exists, skipped] MX1.25-LI-3P
+  [exists, skipped] MX1.25-LI-4P
+  [exists, skipped] MX1.25-LI-5P
+  [exists, skipped] MX1.25-LI-6P
+  [exists, skipped] MX1.25-LI-7P
+  [exists, skipped] MX1.25-LI-8P
+  [exists, skipped] MX1.25-LI-9P
+  [exists, skipped] MX1.25-LS-2P
+  [exists, skipped] MX1.25-LS-3P
+  [exists, skipped] MX1.25-LS-4P
+  [exists, skipped] MX1.25-LS-5P
+  [exists, skipped] MX1.25-LS-6P
+  [COPY] MX 1.25-LS-7P ==> MX1.25-LS-7P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-LS-8P ==> MX1.25-LS-8P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-LS-9P ==> MX1.25-LS-9P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WI-2P ==> MX1.25-WI-2P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WI-3P ==> MX1.25-WI-3P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WI-4P ==> MX1.25-WI-4P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WI-5P ==> MX1.25-WI-5P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WI-6P ==> MX1.25-WI-6P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WI-7P ==> MX1.25-WI-7P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WI-8P ==> MX1.25-WI-8P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WI-9P ==> MX1.25-WI-9P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WS-2P ==> MX1.25-WS-2P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WS-3P ==> MX1.25-WS-3P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WS-4P ==> MX1.25-WS-4P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WS-5P ==> MX1.25-WS-5P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WS-6P ==> MX1.25-WS-6P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WS-7P ==> MX1.25-WS-7P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WS-8P ==> MX1.25-WS-8P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WS-9P ==> MX1.25-WS-9P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-LI-10P ==> MX1.25-LI-10P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-LI-11P ==> MX1.25-LI-11P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-LI-12P ==> MX1.25-LI-12P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-LI-13P ==> MX1.25-LI-13P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-LI-14P ==> MX1.25-LI-14P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-LI-15P ==> MX1.25-LI-15P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-LI-16P ==> MX1.25-LI-16P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-LI-17P ==> MX1.25-LI-17P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-LS-10P ==> MX1.25-LS-10P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-LS-11P ==> MX1.25-LS-11P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-LS-12P ==> MX1.25-LS-12P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-LS-13P ==> MX1.25-LS-13P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-LS-14P ==> MX1.25-LS-14P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-LS-15P ==> MX1.25-LS-15P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-LS-16P ==> MX1.25-LS-16P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-LS-17P ==> MX1.25-LS-17P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WI-10P ==> MX1.25-WI-10P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WI-11P ==> MX1.25-WI-11P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WI-12P ==> MX1.25-WI-12P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WI-13P ==> MX1.25-WI-13P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WI-14P ==> MX1.25-WI-14P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WI-15P ==> MX1.25-WI-15P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WI-16P ==> MX1.25-WI-16P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WI-17P ==> MX1.25-WI-17P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WS-10P ==> MX1.25-WS-10P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WS-11P ==> MX1.25-WS-11P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WS-12P ==> MX1.25-WS-12P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WS-13P ==> MX1.25-WS-13P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WS-14P ==> MX1.25-WS-14P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WS-15P ==> MX1.25-WS-15P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WS-16P ==> MX1.25-WS-16P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] MX 1.25-WS-17P ==> MX1.25-WS-17P -> 04-CONN-INTERNAL.PcbLib
+--- source opened: PH2.0.PcbLib ---
+  [COPY] PH2.0-LI-2P ==> PH2.0-LI-2P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LI-3P ==> PH2.0-LI-3P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LI-4P ==> PH2.0-LI-4P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LI-5P ==> PH2.0-LI-5P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LI-6P ==> PH2.0-LI-6P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LI-7P ==> PH2.0-LI-7P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LI-8P ==> PH2.0-LI-8P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LI-9P ==> PH2.0-LI-9P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LS-2P ==> PH2.0-LS-2P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LS-3P ==> PH2.0-LS-3P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LS-4P ==> PH2.0-LS-4P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LS-5P ==> PH2.0-LS-5P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LS-6P ==> PH2.0-LS-6P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LS-7P ==> PH2.0-LS-7P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LS-8P ==> PH2.0-LS-8P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LS-9P ==> PH2.0-LS-9P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WI-2P ==> PH2.0-WI-2P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WI-3P ==> PH2.0-WI-3P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WI-4P ==> PH2.0-WI-4P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WI-5P ==> PH2.0-WI-5P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WI-6P ==> PH2.0-WI-6P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WI-7P ==> PH2.0-WI-7P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WI-8P ==> PH2.0-WI-8P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WI-9P ==> PH2.0-WI-9P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WS-2P ==> PH2.0-WS-2P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WS-3P ==> PH2.0-WS-3P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WS-4P ==> PH2.0-WS-4P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WS-5P ==> PH2.0-WS-5P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WS-6P ==> PH2.0-WS-6P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WS-7P ==> PH2.0-WS-7P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WS-8P ==> PH2.0-WS-8P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WS-9P ==> PH2.0-WS-9P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LI-10P ==> PH2.0-LI-10P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LI-11P ==> PH2.0-LI-11P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LI-12P ==> PH2.0-LI-12P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LI-13P ==> PH2.0-LI-13P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LI-14p ==> PH2.0-LI-14P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LI-15P ==> PH2.0-LI-15P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LI-16P ==> PH2.0-LI-16P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LS-10P ==> PH2.0-LS-10P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LS-11P ==> PH2.0-LS-11P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LS-12P ==> PH2.0-LS-12P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LS-13P ==> PH2.0-LS-13P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LS-14P ==> PH2.0-LS-14P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LS-15P ==> PH2.0-LS-15P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LS-16P ==> PH2.0-LS-16P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WI-10P ==> PH2.0-WI-10P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WI-11P ==> PH2.0-WI-11P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WI-12P ==> PH2.0-WI-12P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WI-13P ==> PH2.0-WI-13P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WI-14P ==> PH2.0-WI-14P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WI-15P ==> PH2.0-WI-15P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WI-16P ==> PH2.0-WI-16P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WS-10P ==> PH2.0-WS-10P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WS-11P ==> PH2.0-WS-11P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WS-12P ==> PH2.0-WS-12P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WS-13P ==> PH2.0-WS-13P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WS-14P ==> PH2.0-WS-14P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WS-15P ==> PH2.0-WS-15P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WS-16P ==> PH2.0-WS-16P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WS-17P ==> PH2.0-WS-17P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WS-18P ==> PH2.0-WS-18P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WS-19P ==> PH2.0-WS-19P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WS-20P ==> PH2.0-WS-20P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-LS-6P-C ==> PH2.0-LS-6P-C -> 04-CONN-INTERNAL.PcbLib
+  [COPY] PH2.0-WI-2X15P ==> PH2.0-WI-2X15P -> 04-CONN-INTERNAL.PcbLib
+--- source opened: RJ45.PcbLib ---
+  [unmatched] -> 10-MISC-TEMP: 01
+  [COPY] 01 ==> 01 -> 10-MISC-TEMP.PcbLib
+  [unmatched] -> 10-MISC-TEMP: 02
+  [COPY] 02 ==> 02 -> 10-MISC-TEMP.PcbLib
+  [unmatched] -> 10-MISC-TEMP: 03
+  [COPY] 03 ==> 03 -> 10-MISC-TEMP.PcbLib
+  [unmatched] -> 10-MISC-TEMP: 04
+  [COPY] 04 ==> 04 -> 10-MISC-TEMP.PcbLib
+  [unmatched] -> 10-MISC-TEMP: 05
+  [COPY] 05 ==> 05 -> 10-MISC-TEMP.PcbLib
+  [unmatched] -> 10-MISC-TEMP: 06
+  [COPY] 06 ==> 06 -> 10-MISC-TEMP.PcbLib
+--- source opened: SOT·â×°.PcbLib ---
+  [COPY] SOT23 ==> SOT23 -> 02-DISCRETE-SEMI.PcbLib
+  [exists, skipped] SOT-23
+  [COPY] SOT-89 ==> SOT-89 -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT143 ==> SOT143 -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT323 ==> SOT323 -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT523 ==> SOT523 -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT669 ==> SOT669 -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT-223 ==> SOT-223 -> 02-DISCRETE-SEMI.PcbLib
+  [exists, skipped] SOT23-5
+  [COPY] SOT23-6 ==> SOT23-6 -> 02-DISCRETE-SEMI.PcbLib
+  [exists, skipped] SOT23-8
+  [COPY] SOT89_L ==> SOT89-L -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT89_M ==> SOT89-M -> 02-DISCRETE-SEMI.PcbLib
+  [exists, skipped] SOT89-N
+  [COPY] SOT223-6 ==> SOT223-6 -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT223_L ==> SOT223-L -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT223_M ==> SOT223-M -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT223_N ==> SOT223-N -> 02-DISCRETE-SEMI.PcbLib
+  [exists, skipped] SOT23-3L
+  [COPY] SOT23-3M ==> SOT23-3M -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT23-3N ==> SOT23-3N -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT23-5L ==> SOT23-5L -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT23-5M ==> SOT23-5M -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT23-5N ==> SOT23-5N -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT23-6L ==> SOT23-6L -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT23-6M ==> SOT23-6M -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT23-6N ==> SOT23-6N -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT23-8L ==> SOT23-8L -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT23-8M ==> SOT23-8M -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT23-8N ==> SOT23-8N -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT323-5 ==> SOT323-5 -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT563-6 ==> SOT563-6 -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT669_L ==> SOT669-L -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT669_M ==> SOT669-M -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT669_N ==> SOT669-N -> 02-DISCRETE-SEMI.PcbLib
+  [COPY] SOT-23-6M ==> SOT-23-6M -> 02-DISCRETE-SEMI.PcbLib
+--- source opened: TQFP·â×°.PcbLib ---
+  [COPY] APX9327 ==> APX9327 -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP32-5*5 ==> TQFP32-5-5 -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP32-7*7 ==> TQFP32-7-7 -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP40-5*5 ==> TQFP40-5-5 -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP48-7*7 ==> TQFP48-7-7 -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP64-7*7 ==> TQFP64-7-7 -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP32 5x5_L ==> TQFP32-5X5-L -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP32 5x5_M ==> TQFP32-5X5-M -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP32 5x5_N ==> TQFP32-5X5-N -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP32 7x7_L ==> TQFP32-7X7-L -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP32 7x7_M ==> TQFP32-7X7-M -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP32 7x7_N ==> TQFP32-7X7-N -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP40 5x5_L ==> TQFP40-5X5-L -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP40 5x5_M ==> TQFP40-5X5-M -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP40 5x5_N ==> TQFP40-5X5-N -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP44-10*10 ==> TQFP44-10-10 -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP48 7x7_L ==> TQFP48-7X7-L -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP48 7x7_M ==> TQFP48-7X7-M -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP48 7x7_N ==> TQFP48-7X7-N -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP52-10*10 ==> TQFP52-10-10 -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP64 7x7_L ==> TQFP64-7X7-L -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP64 7x7_M ==> TQFP64-7X7-M -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP64 7x7_N ==> TQFP64-7X7-N -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP64-10*10 ==> TQFP64-10-10 -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP64-14*14 ==> TQFP64-14-14 -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP80-14*14 ==> TQFP80-14-14 -> 03-IC-GENERAL.PcbLib
+  [unmatched] -> 10-MISC-TEMP: TQPF80-12*12
+  [COPY] TQPF80-12*12 ==> TQFP-80-12-12 -> 10-MISC-TEMP.PcbLib
+  [COPY] TQFP100-14*14 ==> TQFP100-14-14 -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP120-14*14 ==> TQFP120-14-14 -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP128-14*14 ==> TQFP128-14-14 -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP128-20*20 ==> TQFP128-20-20 -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP144-20*20 ==> TQFP144-20-20 -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP176-20*20 ==> TQFP176-20-20 -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP44 10x10_L ==> TQFP44-10X10-L -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP44 10x10_M ==> TQFP44-10X10-M -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP44 10x10_N ==> TQFP44-10X10-N -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP52 10X10_L ==> TQFP52-10X10-L -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP52 10X10_M ==> TQFP52-10X10-M -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP52 10X10_N ==> TQFP52-10X10-N -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP64 10x10_L ==> TQFP64-10X10-L -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP64 10x10_M ==> TQFP64-10X10-M -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP64 10x10_N ==> TQFP64-10X10-N -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP64 14x14_L ==> TQFP64-14X14-L -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP64 14x14_M ==> TQFP64-14X14-M -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP64 14x14_N ==> TQFP64-14X14-N -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP80 14x14_L ==> TQFP80-14X14-L -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP80 14x14_M ==> TQFP80-14X14-M -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP80 14x14_N ==> TQFP80-14X14-N -> 03-IC-GENERAL.PcbLib
+  [unmatched] -> 10-MISC-TEMP: TQPF80 12x12_L
+  [COPY] TQPF80 12x12_L ==> TQFP-80-12X12-L -> 10-MISC-TEMP.PcbLib
+  [unmatched] -> 10-MISC-TEMP: TQPF80 12x12_M
+  [COPY] TQPF80 12x12_M ==> TQFP-80-12X12-M -> 10-MISC-TEMP.PcbLib
+  [unmatched] -> 10-MISC-TEMP: TQPF80 12x12_N
+  [COPY] TQPF80 12x12_N ==> TQFP-80-12X12-N -> 10-MISC-TEMP.PcbLib
+  [COPY] TQFP100 14x14_L ==> TQFP100-14X14-L -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP100 14x14_M ==> TQFP100-14X14-M -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP100 14x14_N ==> TQFP100-14X14-N -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP120 14x14_L ==> TQFP120-14X14-L -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP120 14x14_M ==> TQFP120-14X14-M -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP120 14x14_N ==> TQFP120-14X14-N -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP128 14x14_L ==> TQFP128-14X14-L -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP128 14x14_M ==> TQFP128-14X14-M -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP128 14x14_N ==> TQFP128-14X14-N -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP128 20x20_L ==> TQFP128-20X20-L -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP128 20x20_M ==> TQFP128-20X20-M -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP128 20x20_N ==> TQFP128-20X20-N -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP144 20x20_L ==> TQFP144-20X20-L -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP144 20x20_M ==> TQFP144-20X20-M -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP144 20x20_N ==> TQFP144-20X20-N -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP176 20x20_L ==> TQFP176-20X20-L -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP176 20x20_M ==> TQFP176-20X20-M -> 03-IC-GENERAL.PcbLib
+  [COPY] TQFP176 20x20_N ==> TQFP176-20X20-N -> 03-IC-GENERAL.PcbLib
+--- source opened: VH3.96²å×ù.PcbLib ---
+  [COPY] VH3.96-LI-2P ==> VH3.96-LI-2P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-LI-3P ==> VH3.96-LI-3P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-LI-4P ==> VH3.96-LI-4P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-LI-5P ==> VH3.96-LI-5P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-LI-6P ==> VH3.96-LI-6P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-LI-7P ==> VH3.96-LI-7P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-LI-8P ==> VH3.96-LI-8P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-LI-9P ==> VH3.96-LI-9P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-WI-2P ==> VH3.96-WI-2P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-WI-3P ==> VH3.96-WI-3P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-WI-4P ==> VH3.96-WI-4P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-WI-5P ==> VH3.96-WI-5P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-WI-6P ==> VH3.96-WI-6P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-WI-7P ==> VH3.96-WI-7P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-WI-8P ==> VH3.96-WI-8P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-WI-9P ==> VH3.96-WI-9P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH7.92-WI-2P ==> VH7.92-WI-2P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-LI-10P ==> VH3.96-LI-10P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-LI-11P ==> VH3.96-LI-11P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-LI-12P ==> VH3.96-LI-12P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-LI-13P ==> VH3.96-LI-13P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-LI-14P ==> VH3.96-LI-14P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-LI-15P ==> VH3.96-LI-15P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-WI-10P ==> VH3.96-WI-10P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-WI-11P ==> VH3.96-WI-11P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-WI-12P ==> VH3.96-WI-12P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-WI-13P ==> VH3.96-WI-13P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-WI-14P ==> VH3.96-WI-14P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] VH3.96-WI-15P ==> VH3.96-WI-15P -> 04-CONN-INTERNAL.PcbLib
+--- source opened: XH2.54²å×ù.PcbLib ---
+  [COPY] XH2.54-LI-2P ==> XH2.54-LI-2P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] XH2.54-LI-3P ==> XH2.54-LI-3P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] XH2.54-LI-4P ==> XH2.54-LI-4P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] XH2.54-LI-5P ==> XH2.54-LI-5P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] XH2.54-LI-6P ==> XH2.54-LI-6P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] XH2.54-LI-7P ==> XH2.54-LI-7P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] XH2.54-LI-8P ==> XH2.54-LI-8P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] XH2.54-LI-9P ==> XH2.54-LI-9P -> 04-CONN-INTERNAL.PcbLib
+  [exists, skipped] XH2.54-LS-2P
+  [exists, skipped] XH2.54-LS-3P
+  [exists, skipped] XH2.54-LS-4P
+  [exists, skipped] XH2.54-LS-5P
+  [exists, skipped] XH2.54-LS-6P
+  [exists, skipped] XH2.54-LS-7P
+  [exists, skipped] XH2.54-LS-8P
+  [exists, skipped] XH2.54-LS-9P
+  [exists, skipped] XH2.54-WI-2P
+  [exists, skipped] XH2.54-WI-3P
+  [exists, skipped] XH2.54-WI-4P
+  [exists, skipped] XH2.54-WI-5P
+  [exists, skipped] XH2.54-WI-6P
+  [exists, skipped] XH2.54-WI-7P
+  [exists, skipped] XH2.54-WI-8P
+  [exists, skipped] XH2.54-WI-9P
+  [exists, skipped] XH2.54-WS-2P
+  [exists, skipped] XH2.54-WS-3P
+  [exists, skipped] XH2.54-WS-4P
+  [exists, skipped] XH2.54-WS-5P
+  [exists, skipped] XH2.54-WS-6P
+  [exists, skipped] XH2.54-WS-7P
+  [exists, skipped] XH2.54-WS-8P
+  [exists, skipped] XH2.54-WS-9P
+  [COPY] XH2.54-LI-10P ==> XH2.54-LI-10P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] XH2.54-LI-11P ==> XH2.54-LI-11P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] XH2.54-LI-12P ==> XH2.54-LI-12P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] XH2.54-LI-13P ==> XH2.54-LI-13P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] XH2.54-LI-14P ==> XH2.54-LI-14P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] XH2.54-LI-15P ==> XH2.54-LI-15P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] XH2.54-LI-16P ==> XH2.54-LI-16P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] XH2.54-LI-17P ==> XH2.54-LI-17P -> 04-CONN-INTERNAL.PcbLib
+  [COPY] XH2.54-LI-18P ==> XH2.54-LI-18P -> 04-CONN-INTERNAL.PcbLib
+  [exists, skipped] XH2.54-LS-10P
+  [exists, skipped] XH2.54-LS-11P
+  [exists, skipped] XH2.54-LS-12P
+  [exists, skipped] XH2.54-LS-13P
+  [exists, skipped] XH2.54-LS-14P
+  [exists, skipped] XH2.54-LS-15P
+  [exists, skipped] XH2.54-LS-16P
+  [exists, skipped] XH2.54-WI-10P
+  [exists, skipped] XH2.54-WI-11P
+  [exists, skipped] XH2.54-WI-12P
+  [exists, skipped] XH2.54-WI-13P
+  [exists, skipped] XH2.54-WI-14P
+  [exists, skipped] XH2.54-WI-15P
+  [exists, skipped] XH2.54-WI-16P
+  [exists, skipped] XH2.54-WI-17P
+  [exists, skipped] XH2.54-WI-18P
+  [exists, skipped] XH2.54-WS-10P
+  [exists, skipped] XH2.54-WS-11P
+  [exists, skipped] XH2.54-WS-12P
+  [exists, skipped] XH2.54-WS-13P
+  [exists, skipped] XH2.54-WS-14P
+  [exists, skipped] XH2.54-WS-15P
+  [exists, skipped] XH2.54-WS-16P
+========================================================
+Summary: processed 621 | copied 269 | skipped 352 | zero-pad 3 | unmatched 50
+========================================================
