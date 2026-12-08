@@ -1,0 +1,10 @@
+﻿# Altium 临时与历史文件
+History/
+__Previews/
+*.Zip
+*.pdf
+*.step
+*.stp
+*.dwg
+*.dxf
+*.log
