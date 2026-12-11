@@ -1,20 +1,17 @@
 //==============================================================================
 //  RunClassify.pas  -  Altium Designer 21 DelphiScript  (pure ASCII)
 //
-//  Copies PCB footprints from source libraries into the
-//  11 target libraries, classifying and renaming by naming rules.
+//  Auto-cleans footprint names (* -> ¡Á, _/space -> -, fixes typos/duplicates)
+//  and copies footprints from source libraries into the 11 target libraries.
 //
 //  Key points:
 //    * Copy only, never delete. Source footprints are left untouched.
-//    * DRY_RUN = False: copies footprints into target libraries and marks modified.
-//    * MAX_PER_RUN = 300: batch limit to avoid AD21 freezing on huge runs.
+//    * Start with DRY_RUN := True to preview in RunClassify-log.txt;
+//      set DRY_RUN := False to copy into target libraries and save.
 //    * Routing:
 //        - pad count = 0        -> 11-ARCHIVE.PcbLib  (ZERO-PAD)
 //        - name has "duplicate" -> 11-ARCHIVE.PcbLib
 //        - no rule matched      -> 10-MISC-TEMP.PcbLib (logged)
-//
-//  Entry point: RunClassify
-//  Log: text file RunClassify-log.txt next to the libraries; final ShowMessage.
 //==============================================================================
 
 Var
@@ -52,7 +49,7 @@ Begin
 End;
 
 //------------------------------------------------------------------------------
-//  Safe replace-all without set literal [rfReplaceAll] (avoids AD21 variant bug).
+//  Safe replace-all without set literal [rfReplaceAll].
 //------------------------------------------------------------------------------
 Function ReplaceAllStr(Const Src, OldSub, NewSub : String) : String;
 Var
@@ -78,7 +75,7 @@ Begin
 End;
 
 //------------------------------------------------------------------------------
-//  The 11 target library file names (already created).
+//  The 11 target library file names.
 //------------------------------------------------------------------------------
 Function TargetLibName(Idx : Integer) : String;
 Begin
@@ -123,28 +120,27 @@ Begin
     End;
 End;
 
-//------------------------------------------------------------------------------
-//  Uppercase.
-//------------------------------------------------------------------------------
 Function Up(S : String) : String;
 Begin
     Result := UpperCase(S);
 End;
 
 //------------------------------------------------------------------------------
-//  Name cleaning: uppercase; turn '*', '_', ' ' into '-'; fix known typos.
+//  Auto-clean name: uppercase, '*' -> '¡Á', fix typos/duplicates, '-' cleanup.
 //------------------------------------------------------------------------------
 Function CleanName(S : String) : String;
 Var
     R : String;
 Begin
-    R := Up(S);
-    R := ReplaceAllStr(R, 'TQPF80',  'TQFP-80');
-    R := ReplaceAllStr(R, 'TQPF',    'TQFP');
-    R := ReplaceAllStr(R, 'MX 1.25', 'MX1.25');
-    R := ReplaceAllStr(R, '*', '-');
-    R := ReplaceAllStr(R, '_', '-');
-    R := ReplaceAllStr(R, ' ', '-');
+    R := Trim(Up(S));
+    R := ReplaceAllStr(R, 'TQPF80',       'TQFP-80');
+    R := ReplaceAllStr(R, 'TQPF',         'TQFP');
+    R := ReplaceAllStr(R, 'MX 1.25',      'MX1.25');
+    R := ReplaceAllStr(R, 'SIM-SMD-SIM-', 'SIM-SMD-');
+    R := ReplaceAllStr(R, ' - DUPLICATE', '-DUPLICATE');
+    R := ReplaceAllStr(R, '*',            '¡Á');
+    R := ReplaceAllStr(R, '_',            '-');
+    R := ReplaceAllStr(R, ' ',            '-');
     While Pos('--', R) > 0 Do
         R := ReplaceAllStr(R, '--', '-');
     While (Length(R) > 0) And (R[1] = '-') Do Delete(R, 1, 1);
@@ -187,98 +183,95 @@ Begin
 End;
 
 //------------------------------------------------------------------------------
-//  Rule match: return target index 0..10, or -1 = unmatched (-> 10-MISC-TEMP).
+//  Rule match on cleaned name (NameC):
+//  return target index 0..10, or -1 = unmatched (-> 10-MISC-TEMP).
 //------------------------------------------------------------------------------
-Function FindTargetIndex(NameU : String) : Integer;
+Function FindTargetIndex(NameC : String) : Integer;
 Begin
-    If Pos('DUPLICATE', NameU) > 0 Then Begin Result := 10; Exit; End;
+    If Pos('DUPLICATE', NameC) > 0 Then Begin Result := 10; Exit; End;
 
-    // 03 IC GENERAL
-    If (Pos('BGA',NameU)=1) Or (Pos('FBGA',NameU)=1) Or (Pos('LGA',NameU)=1) Then Begin Result:=2; Exit; End;
-    If (Pos('IC-',NameU)=1) Or (Pos('MCU-',NameU)=1) Or (Pos('CPU-',NameU)=1) Or (Pos('MOD-',NameU)=1) Then Begin Result:=2; Exit; End;
-    If (Pos('LDO-',NameU)=1) Or (Pos('DCDC-',NameU)=1) Or (Pos('DCUP-',NameU)=1) Then Begin Result:=2; Exit; End;
-    If (Pos('SOP',NameU)=1) Or (Pos('SO-',NameU)=1) Or (Pos('SO8',NameU)=1) Or (Pos('SO16',NameU)=1) Then Begin Result:=2; Exit; End;
-    If (Pos('MSOP',NameU)=1) Or (Pos('SSOP',NameU)=1) Or (Pos('TSSOP',NameU)=1) Or (Pos('PSOP',NameU)=1) Then Begin Result:=2; Exit; End;
-    If (Pos('QFN',NameU)=1) Or (Pos('WQFN',NameU)=1) Or (Pos('WSON',NameU)=1) Or (Pos('USON',NameU)=1) Then Begin Result:=2; Exit; End;
-    If (Pos('QFP',NameU)=1) Or (Pos('EQFP',NameU)=1) Or (Pos('TQFP',NameU)=1) Or (Pos('LQFP',NameU)=1) Then Begin Result:=2; Exit; End;
-    If (Pos('DFN',NameU)=1) Or (Pos('TDFN',NameU)=1) Then Begin Result:=2; Exit; End;
-    If (Pos('DDR3',NameU)=1) Or (Pos('QUAD',NameU)=1) Then Begin Result:=2; Exit; End;
-    If (Pos('APX',NameU)=1) Or (Pos('MAX232',NameU)=1) Or (Pos('CS86',NameU)=1) Or (Pos('STC8',NameU)=1) Then Begin Result:=2; Exit; End;
-    If (Pos('ESP32',NameU)=1) Or (Pos('W25Q',NameU)=1) Or (Pos('MP1584',NameU)=1) Or (Pos('MP4462',NameU)=1) Then Begin Result:=2; Exit; End;
-    If (Pos('SX1308',NameU)=1) Or (Pos('SGM89',NameU)=1) Or (Pos('SSS16',NameU)=1) Or (Pos('RD05',NameU)=1) Then Begin Result:=2; Exit; End;
-    If Pos('NUP51',NameU)=1 Then Begin Result:=2; Exit; End;
+    // 03 IC GENERAL (index 2)
+    If (Pos('BGA',NameC)=1) Or (Pos('FBGA',NameC)=1) Or (Pos('LGA',NameC)=1) Then Begin Result:=2; Exit; End;
+    If (Pos('IC-',NameC)=1) Or (Pos('MCU-',NameC)=1) Or (Pos('CPU-',NameC)=1) Or (Pos('MOD-',NameC)=1) Then Begin Result:=2; Exit; End;
+    If (Pos('LDO-',NameC)=1) Or (Pos('DCDC-',NameC)=1) Or (Pos('DCUP-',NameC)=1) Then Begin Result:=2; Exit; End;
+    If (Pos('SOP',NameC)=1) Or (Pos('SO-',NameC)=1) Or (Pos('SO8',NameC)=1) Or (Pos('SO16',NameC)=1) Then Begin Result:=2; Exit; End;
+    If (Pos('MSOP',NameC)=1) Or (Pos('SSOP',NameC)=1) Or (Pos('TSSOP',NameC)=1) Or (Pos('PSOP',NameC)=1) Then Begin Result:=2; Exit; End;
+    If (Pos('QFN',NameC)=1) Or (Pos('WQFN',NameC)=1) Or (Pos('WSON',NameC)=1) Or (Pos('USON',NameC)=1) Then Begin Result:=2; Exit; End;
+    If (Pos('QFP',NameC)=1) Or (Pos('EQFP',NameC)=1) Or (Pos('TQFP',NameC)=1) Or (Pos('LQFP',NameC)=1) Then Begin Result:=2; Exit; End;
+    If (Pos('DFN',NameC)=1) Or (Pos('TDFN',NameC)=1) Then Begin Result:=2; Exit; End;
+    If (Pos('DDR3',NameC)=1) Or (Pos('QUAD',NameC)=1) Then Begin Result:=2; Exit; End;
+    If (Pos('APX',NameC)=1) Or (Pos('MAX232',NameC)=1) Or (Pos('CS86',NameC)=1) Or (Pos('STC8',NameC)=1) Then Begin Result:=2; Exit; End;
+    If (Pos('ESP32',NameC)=1) Or (Pos('W25Q',NameC)=1) Or (Pos('MP1584',NameC)=1) Or (Pos('MP4462',NameC)=1) Then Begin Result:=2; Exit; End;
+    If (Pos('SX1308',NameC)=1) Or (Pos('SGM89',NameC)=1) Or (Pos('SSS16',NameC)=1) Or (Pos('RD05',NameC)=1) Then Begin Result:=2; Exit; End;
+    If Pos('NUP51',NameC)=1 Then Begin Result:=2; Exit; End;
 
-    // 01 POWER PASSIVE
-    If (Pos('R-',NameU)=1) Or (Pos('R0',NameU)=1) Or (Pos('R1',NameU)=1) Or (Pos('R2',NameU)=1) Then Begin Result:=0; Exit; End;
-    If (Pos('C-',NameU)=1) Or (Pos('C0',NameU)=1) Or (Pos('C1',NameU)=1) Or (Pos('C3',NameU)=1) Or (Pos('C47',NameU)=1) Then Begin Result:=0; Exit; End;
-    If (Pos('L-',NameU)=1) Or (Pos('L0',NameU)=1) Or (Pos('L1',NameU)=1) Or (Pos('L2',NameU)=1) Or (Pos('L7',NameU)=1) Then Begin Result:=0; Exit; End;
-    If (Pos('0402-',NameU)=1) Or (Pos('0603-',NameU)=1) Or (Pos('0805-',NameU)=1) Or (Pos('1206-',NameU)=1) Then Begin Result:=0; Exit; End;
-    If (Pos('0402_',NameU)=1) Or (Pos('0603_',NameU)=1) Or (Pos('0805_',NameU)=1) Or (Pos('1206_',NameU)=1) Then Begin Result:=0; Exit; End;
-    If (Pos('RP',NameU)=1) Or (Pos('TANT',NameU)=1) Or (Pos('CAP',NameU)=1) Or (Pos('IND',NameU)=1) Or (Pos('RES',NameU)=1) Then Begin Result:=0; Exit; End;
-    If (Pos('FB',NameU)=1) Or (Pos('NR60',NameU)=1) Or (Pos('AXIAL',NameU)=1) Then Begin Result:=0; Exit; End;
+    // 06 OPTO SENSOR (index 5)
+    If (Pos('LED',NameC)=1) Or (Pos('2835',NameC)=1) Or (Pos('3528',NameC)=1) Then Begin Result:=5; Exit; End;
+    If (Pos('1010-LED',NameC)=1) Or (Pos('SMD2025',NameC)=1) Or (Pos('1.14',NameC)=1) Then Begin Result:=5; Exit; End;
+    If (Pos('LCD',NameC)=1) Or (Pos('BMP280',NameC)=1) Or (Pos('MIC-',NameC)=1) Then Begin Result:=5; Exit; End;
+    If Pos('OPTO',NameC)>0 Then Begin Result:=5; Exit; End;
+    If (Pos('TLP',NameC)=1) Or (Pos('PC817',NameC)=1) Or (Pos('EL817',NameC)=1) Then Begin Result:=5; Exit; End;
+    If Pos('IF-2928',NameC)=1 Then Begin Result:=5; Exit; End;
 
-    // 02 DISCRETE SEMI
-    If (Pos('D-',NameU)=1) Or (Pos('DO-',NameU)=1) Or (Pos('SOD',NameU)=1) Then Begin Result:=1; Exit; End;
-    If (Pos('SOT',NameU)=1) Or (Pos('TSOT',NameU)=1) Then Begin Result:=1; Exit; End;
-    If (Pos('SC-',NameU)=1) Or (Pos('SC7',NameU)=1) Or (Pos('SC8',NameU)=1) Then Begin Result:=1; Exit; End;
-    If (Pos('TO-',NameU)=1) Or (Pos('TVS',NameU)=1) Or (Pos('ESD',NameU)=1) Or (Pos('GDT',NameU)=1) Then Begin Result:=1; Exit; End;
-    If (Pos('SMB',NameU)=1) Or (Pos('SMC',NameU)=1) Then Begin Result:=1; Exit; End;
-    If (Pos('M7',NameU)=1) Or (Pos('D1206',NameU)=1) Or (Pos('M4S',NameU)=1) Then Begin Result:=1; Exit; End;
+    // 01 POWER PASSIVE (index 0)
+    If (Pos('R-',NameC)=1) Or (Pos('R0',NameC)=1) Or (Pos('R1',NameC)=1) Or (Pos('R2',NameC)=1) Then Begin Result:=0; Exit; End;
+    If (Pos('C-',NameC)=1) Or (Pos('C0',NameC)=1) Or (Pos('C1',NameC)=1) Or (Pos('C3',NameC)=1) Or (Pos('C47',NameC)=1) Then Begin Result:=0; Exit; End;
+    If (Pos('L-',NameC)=1) Or (Pos('L0',NameC)=1) Or (Pos('L1',NameC)=1) Or (Pos('L2',NameC)=1) Or (Pos('L7',NameC)=1) Then Begin Result:=0; Exit; End;
+    If (Pos('0402-',NameC)=1) Or (Pos('0603-',NameC)=1) Or (Pos('0805-',NameC)=1) Or (Pos('1206-',NameC)=1) Then Begin Result:=0; Exit; End;
+    If (Pos('RP',NameC)=1) Or (Pos('TANT',NameC)=1) Or (Pos('CAP',NameC)=1) Or (Pos('IND',NameC)=1) Or (Pos('RES',NameC)=1) Then Begin Result:=0; Exit; End;
+    If (Pos('FB',NameC)=1) Or (Pos('NR60',NameC)=1) Or (Pos('AXIAL',NameC)=1) Then Begin Result:=0; Exit; End;
 
-    // 04 CONN INTERNAL
-    If (Pos('HDR',NameU)=1) Or (Pos('IDC',NameU)=1) Or (Pos('FI-SMD',NameU)=1) Then Begin Result:=3; Exit; End;
-    If (Pos('PH',NameU)=1) Or (Pos('XH',NameU)=1) Or (Pos('VH',NameU)=1) Or (Pos('MX',NameU)=1) Then Begin Result:=3; Exit; End;
-    If (Pos('FPC',NameU)=1) Or (Pos('FFC',NameU)=1) Then Begin Result:=3; Exit; End;
-    If (Pos('CON',NameU)=1) Or (Pos('PIN-',NameU)=1) Then Begin Result:=3; Exit; End;
-    If (Pos('PIC',NameU)=1) Or (Pos('PLC',NameU)=1) Or (Pos('SIP',NameU)=1) Or (Pos('DIP',NameU)=1) Then Begin Result:=3; Exit; End;
-    If (Pos('JUMPER',NameU)=1) Or (Pos('2EDG',NameU)=1) Or (Pos('EDG',NameU)=1) Then Begin Result:=3; Exit; End;
-    If (Pos('2.54X',NameU)=1) Or (Pos('3.96-',NameU)=1) Or (Pos('3.96_',NameU)=1) Then Begin Result:=3; Exit; End;
+    // 02 DISCRETE SEMI (index 1)
+    If (Pos('D-',NameC)=1) Or (Pos('DO-',NameC)=1) Or (Pos('SOD',NameC)=1) Then Begin Result:=1; Exit; End;
+    If (Pos('SOT',NameC)=1) Or (Pos('TSOT',NameC)=1) Or (Pos('SC-89',NameC)=1) Then Begin Result:=1; Exit; End;
+    If (Pos('SC-',NameC)=1) Or (Pos('SC7',NameC)=1) Or (Pos('SC8',NameC)=1) Then Begin Result:=1; Exit; End;
+    If (Pos('TO-',NameC)=1) Or (Pos('TVS',NameC)=1) Or (Pos('ESD',NameC)=1) Or (Pos('GDT',NameC)=1) Then Begin Result:=1; Exit; End;
+    If (Pos('SMB',NameC)=1) Or (Pos('SMC',NameC)=1) Then Begin Result:=1; Exit; End;
+    If (Pos('M7',NameC)=1) Or (Pos('D1206',NameC)=1) Or (Pos('M4S',NameC)=1) Then Begin Result:=1; Exit; End;
 
-    // 05 CONN IO
-    If (Pos('USB',NameU)=1) Or (Pos('TYPE-C',NameU)=1) Or (Pos('MICRO',NameU)=1) Then Begin Result:=4; Exit; End;
-    If (Pos('RJ45',NameU)=1) Or (Pos('HR911',NameU)=1) Or (Pos('HY951',NameU)=1) Then Begin Result:=4; Exit; End;
-    If Pos('HDMI',NameU)=1 Then Begin Result:=4; Exit; End;
-    If (Pos('SIM',NameU)=1) Or (Pos('TF',NameU)=1) Or (Pos('TFCARD',NameU)=1) Or (Pos('MICROSD',NameU)=1) Then Begin Result:=4; Exit; End;
-    If (Pos('DC-',NameU)=1) Or (Pos('DC0',NameU)=1) Or (Pos('DC00',NameU)=1) Or (Pos('DC-JACK',NameU)=1) Then Begin Result:=4; Exit; End;
-    If (Pos('DB9',NameU)=1) Or (Pos('AUDIO',NameU)=1) Or (Pos('AV4',NameU)=1) Or (Pos('PJ-',NameU)=1) Then Begin Result:=4; Exit; End;
-    If Pos('M.2',NameU)=1 Then Begin Result:=4; Exit; End;
+    // 04 CONN INTERNAL (index 3)
+    If (Pos('HDR',NameC)=1) Or (Pos('IDC',NameC)=1) Or (Pos('FI-SMD',NameC)=1) Then Begin Result:=3; Exit; End;
+    If (Pos('PH',NameC)=1) Or (Pos('XH',NameC)=1) Or (Pos('VH',NameC)=1) Or (Pos('MX',NameC)=1) Then Begin Result:=3; Exit; End;
+    If (Pos('FPC',NameC)=1) Or (Pos('FFC',NameC)=1) Then Begin Result:=3; Exit; End;
+    If (Pos('CON',NameC)=1) Or (Pos('PIN-',NameC)=1) Then Begin Result:=3; Exit; End;
+    If (Pos('PIC',NameC)=1) Or (Pos('PLC',NameC)=1) Or (Pos('SIP',NameC)=1) Or (Pos('DIP',NameC)=1) Then Begin Result:=3; Exit; End;
+    If (Pos('JUMPER',NameC)=1) Or (Pos('2EDG',NameC)=1) Or (Pos('EDG',NameC)=1) Then Begin Result:=3; Exit; End;
+    If (Pos('2.54X',NameC)=1) Or (Pos('3.96-',NameC)=1) Then Begin Result:=3; Exit; End;
 
-    // 06 OPTO SENSOR
-    If (Pos('LED',NameU)=1) Or (Pos('2835',NameU)=1) Or (Pos('3528',NameU)=1) Then Begin Result:=5; Exit; End;
-    If (Pos('1010-LED',NameU)=1) Or (Pos('SMD2025',NameU)=1) Or (Pos('1.14',NameU)=1) Then Begin Result:=5; Exit; End;
-    If (Pos('LCD',NameU)=1) Or (Pos('BMP280',NameU)=1) Or (Pos('MIC-',NameU)=1) Then Begin Result:=5; Exit; End;
-    If Pos('OPTO',NameU)>0 Then Begin Result:=5; Exit; End;
-    If (Pos('TLP',NameU)=1) Or (Pos('PC817',NameU)=1) Or (Pos('EL817',NameU)=1) Then Begin Result:=5; Exit; End;
-    If Pos('IF-2928',NameU)=1 Then Begin Result:=5; Exit; End;
+    // 05 CONN IO (index 4)
+    If (Pos('USB',NameC)=1) Or (Pos('TYPE-C',NameC)=1) Or (Pos('MICRO',NameC)=1) Then Begin Result:=4; Exit; End;
+    If (Pos('RJ45',NameC)=1) Or (Pos('HR911',NameC)=1) Or (Pos('HY951',NameC)=1) Then Begin Result:=4; Exit; End;
+    If Pos('HDMI',NameC)=1 Then Begin Result:=4; Exit; End;
+    If (Pos('SIM',NameC)=1) Or (Pos('TF',NameC)=1) Or (Pos('TFCARD',NameC)=1) Or (Pos('MICROSD',NameC)=1) Then Begin Result:=4; Exit; End;
+    If (Pos('DC-',NameC)=1) Or (Pos('DC0',NameC)=1) Or (Pos('DC00',NameC)=1) Or (Pos('DC-JACK',NameC)=1) Then Begin Result:=4; Exit; End;
+    If (Pos('DB9',NameC)=1) Or (Pos('AUDIO',NameC)=1) Or (Pos('AV4',NameC)=1) Or (Pos('PJ-',NameC)=1) Then Begin Result:=4; Exit; End;
+    If Pos('M.2',NameC)=1 Then Begin Result:=4; Exit; End;
 
-    // 07 RF CLOCK
-    If (Pos('XTAL',NameU)=1) Or (Pos('Y-',NameU)=1) Or (Pos('Y_',NameU)=1) Then Begin Result:=6; Exit; End;
-    If (Pos('CRYSTAL',NameU)=1) Or (Pos('CR1220',NameU)=1) Or (Pos('32.768K',NameU)=1) Then Begin Result:=6; Exit; End;
-    If (Pos('HC-49',NameU)=1) Or (Pos('HC_49',NameU)=1) Or (Pos('OSC',NameU)=1) Then Begin Result:=6; Exit; End;
-    If (Pos('3225',NameU)=1) Or (Pos('3215',NameU)=1) Or (Pos('2520',NameU)=1) Or (Pos('X3225',NameU)=1) Then Begin Result:=6; Exit; End;
-    If (Pos('SMA',NameU)=1) Or (Pos('IPEX',NameU)=1) Or (Pos('ANT',NameU)=1) Or (Pos('GSM_ANT',NameU)=1) Then Begin Result:=6; Exit; End;
-    If (Pos('FC-135',NameU)=1) Or (Pos('FCU760',NameU)=1) Then Begin Result:=6; Exit; End;
-    If (Pos('TRAN',NameU)=1) Or (Pos('XFMR',NameU)=1) Or (Pos('SDCW',NameU)=1) Then Begin Result:=6; Exit; End;
+    // 07 RF CLOCK (index 6)
+    If (Pos('XTAL',NameC)=1) Or (Pos('Y-',NameC)=1) Then Begin Result:=6; Exit; End;
+    If (Pos('CRYSTAL',NameC)=1) Or (Pos('CR1220',NameC)=1) Or (Pos('32.768K',NameC)=1) Then Begin Result:=6; Exit; End;
+    If (Pos('HC-49',NameC)=1) Or (Pos('OSC',NameC)=1) Then Begin Result:=6; Exit; End;
+    If (Pos('3225',NameC)=1) Or (Pos('3215',NameC)=1) Or (Pos('2520',NameC)=1) Or (Pos('X3225',NameC)=1) Then Begin Result:=6; Exit; End;
+    If (Pos('SMA',NameC)=1) Or (Pos('IPEX',NameC)=1) Or (Pos('ANT',NameC)=1) Or (Pos('GSM-ANT',NameC)=1) Then Begin Result:=6; Exit; End;
+    If (Pos('FC-135',NameC)=1) Or (Pos('FCU760',NameC)=1) Then Begin Result:=6; Exit; End;
+    If (Pos('TRAN',NameC)=1) Or (Pos('XFMR',NameC)=1) Or (Pos('SDCW',NameC)=1) Then Begin Result:=6; Exit; End;
 
-    // 08 ELECTRO MECH
-    If (Pos('KEY',NameU)=1) Or (Pos('SW-',NameU)=1) Or (Pos('BUZZ',NameU)=1) Then Begin Result:=7; Exit; End;
-    If (Pos('RELAY',NameU)=1) Or (Pos('FUSE',NameU)=1) Or (Pos('F-',NameU)=1) Or (Pos('KSD',NameU)=1) Then Begin Result:=7; Exit; End;
-    If (Pos('VR5',NameU)=1) Or (Pos('RW9',NameU)=1) Or (Pos('RW3',NameU)=1) Or (Pos('R3296',NameU)=1) Then Begin Result:=7; Exit; End;
-    If (Pos('RAC',NameU)=1) Or (Pos('EC11',NameU)=1) Or (Pos('PJ325',NameU)=1) Or (Pos('PTD902',NameU)=1) Then Begin Result:=7; Exit; End;
-    If (Pos('CD8',NameU)=1) Or (Pos('CD10',NameU)=1) Or (Pos('CB5',NameU)=1) Or (Pos('CDF',NameU)=1) Then Begin Result:=7; Exit; End;
-    If (Pos('CAP4',NameU)=1) Or (Pos('CAP5',NameU)=1) Or (Pos('CAP6',NameU)=1) Or (Pos('CAP8',NameU)=1) Or (Pos('CAP10',NameU)=1) Then Begin Result:=7; Exit; End;
-    If Pos('220V',NameU)=1 Then Begin Result:=7; Exit; End;
+    // 08 ELECTRO MECH (index 7)
+    If (Pos('KEY',NameC)=1) Or (Pos('SW-',NameC)=1) Or (Pos('BUZZ',NameC)=1) Then Begin Result:=7; Exit; End;
+    If (Pos('RELAY',NameC)=1) Or (Pos('FUSE',NameC)=1) Or (Pos('F-',NameC)=1) Or (Pos('KSD',NameC)=1) Then Begin Result:=7; Exit; End;
+    If (Pos('VR5',NameC)=1) Or (Pos('RW9',NameC)=1) Or (Pos('RW3',NameC)=1) Or (Pos('R3296',NameC)=1) Then Begin Result:=7; Exit; End;
+    If (Pos('RAC',NameC)=1) Or (Pos('EC11',NameC)=1) Or (Pos('PJ325',NameC)=1) Or (Pos('PTD902',NameC)=1) Then Begin Result:=7; Exit; End;
+    If (Pos('CD8',NameC)=1) Or (Pos('CD10',NameC)=1) Or (Pos('CB5',NameC)=1) Or (Pos('CDF',NameC)=1) Then Begin Result:=7; Exit; End;
+    If (Pos('CAP4',NameC)=1) Or (Pos('CAP5',NameC)=1) Or (Pos('CAP6',NameC)=1) Or (Pos('CAP8',NameC)=1) Or (Pos('CAP10',NameC)=1) Then Begin Result:=7; Exit; End;
+    If Pos('220V',NameC)=1 Then Begin Result:=7; Exit; End;
 
-    // 09 MECH FIDUCIAL
-    If (Pos('HOLE',NameU)=1) Or (Pos('MARK',NameU)=1) Or (Pos('TEST',NameU)=1) Then Begin Result:=8; Exit; End;
-    If (Pos('TP',NameU)=1) Or (Pos('KONG',NameU)=1) Or (Pos('T-',NameU)=1) Then Begin Result:=8; Exit; End;
+    // 09 MECH FIDUCIAL (index 8)
+    If (Pos('HOLE',NameC)=1) Or (Pos('MARK',NameC)=1) Or (Pos('TEST',NameC)=1) Then Begin Result:=8; Exit; End;
+    If (Pos('TP',NameC)=1) Or (Pos('KONG',NameC)=1) Or (Pos('T-',NameC)=1) Then Begin Result:=8; Exit; End;
 
     Result := -1;
 End;
 
-//------------------------------------------------------------------------------
-//  Open a library and return library object, or Nil on failure.
-//------------------------------------------------------------------------------
 Function OpenLib(Path : String; Var OutDoc) : Variant;
 Var
     Doc;
@@ -301,9 +294,6 @@ Begin
     Result := Lib;
 End;
 
-//------------------------------------------------------------------------------
-//  Clone a footprint safely across libraries.
-//------------------------------------------------------------------------------
 Function CloneFootprint(SrcComp, DstLib) : Variant;
 Var
     C;
@@ -318,9 +308,19 @@ Begin
     Result := C;
 End;
 
-//------------------------------------------------------------------------------
-//  Main entry.
-//------------------------------------------------------------------------------
+Function ExistsInTarget(TgtLib; Const CleanN, RawN : String) : Boolean;
+Begin
+    Result := False;
+    If TgtLib = Nil Then Exit;
+    If TgtLib.GetComponentByName(CleanN) <> Nil Then
+    Begin
+        Result := True;
+        Exit;
+    End;
+    If (RawN <> CleanN) And (TgtLib.GetComponentByName(RawN) <> Nil) Then
+        Result := True;
+End;
+
 Procedure RunClassify;
 Var
     Idx         : Integer;
@@ -338,7 +338,7 @@ Var
     Comp;
     Clone;
 
-    NameU       : String;
+    RawName     : String;
     NewName     : String;
     PadCount    : Integer;
     TgtIdx      : Integer;
@@ -350,9 +350,9 @@ Var
     LastTgtDoc;
 Begin
     // ============ CONFIG ============
-    DRY_RUN     := False;       // False = copy footprints and mark modified
+    DRY_RUN     := True;        // True = preview only; set False to copy and save
     WRITE_LOG   := True;        // write text log
-    MAX_PER_RUN := 0;         // batch limit (0 = unlimited)
+    MAX_PER_RUN := 0;           // batch limit (0 = unlimited)
     LibDir      := 'D:\Work\AD-library\';
     LogFile     := LibDir + 'RunClassify-log.txt';
 
@@ -427,34 +427,32 @@ Begin
                     Break;
                 End;
 
-                NameU       := Up(Comp.Name);
+                RawName     := Comp.Name;
+                NewName     := CleanName(RawName);
                 PadCount    := CountPads(Comp);
                 IsZeroPad   := (PadCount = 0);
-                IsDuplicate := (Pos('DUPLICATE', NameU) > 0);
+                IsDuplicate := (Pos('DUPLICATE', NewName) > 0);
 
                 If IsZeroPad Then
                 Begin
                     TgtIdx := 10;
-                    NewName := CleanName(Comp.Name);
                     Inc(GZeroPads);
-                    LogMsg('  [0-PAD]   -> 11-ARCHIVE: ' + Comp.Name);
+                    LogMsg('  [0-PAD]   -> 11-ARCHIVE: ' + RawName + ' ==> ' + NewName);
                 End
                 Else If IsDuplicate Then
                 Begin
                     TgtIdx := 10;
-                    NewName := CleanName(Comp.Name);
-                    LogMsg('  [DUPLICATE] -> 11-ARCHIVE: ' + Comp.Name);
+                    LogMsg('  [DUPLICATE] -> 11-ARCHIVE: ' + RawName + ' ==> ' + NewName);
                 End
                 Else
                 Begin
-                    TgtIdx := FindTargetIndex(NameU);
+                    TgtIdx := FindTargetIndex(NewName);
                     If TgtIdx < 0 Then
                     Begin
                         TgtIdx := 9;
                         Inc(GUnmatched);
-                        LogMsg('  [unmatched] -> 10-MISC-TEMP: ' + Comp.Name);
+                        LogMsg('  [unmatched] -> 10-MISC-TEMP: ' + RawName + ' ==> ' + NewName);
                     End;
-                    NewName := CleanName(Comp.Name);
                 End;
 
                 TgtFileName := TargetLibName(TgtIdx);
@@ -462,7 +460,7 @@ Begin
 
                 If Not FileExists(TgtPath) Then
                 Begin
-                    LogMsg('  [target missing] ' + TgtFileName + ' - skipped ' + Comp.Name);
+                    LogMsg('  [target missing] ' + TgtFileName + ' - skipped ' + RawName);
                     Inc(GSkipped);
                     Comp := Iter.NextPCBObject;
                     Continue;
@@ -490,7 +488,7 @@ Begin
 
                 Inc(GProcessed);
 
-                If TgtLib.GetComponentByName(NewName) <> Nil Then
+                If ExistsInTarget(TgtLib, NewName, RawName) Then
                 Begin
                     LogMsg('  [exists, skipped] ' + NewName);
                     Inc(GSkipped);
@@ -500,7 +498,7 @@ Begin
 
                 If DRY_RUN Then
                 Begin
-                    LogMsg('  [PLAN] ' + Comp.Name + ' ==> ' + NewName + ' -> ' + TgtFileName);
+                    LogMsg('  [PLAN] ' + RawName + ' ==> ' + NewName + ' -> ' + TgtFileName);
                     Inc(GCopied);
                     Comp := Iter.NextPCBObject;
                     Continue;
@@ -509,7 +507,7 @@ Begin
                 Clone := CloneFootprint(Comp, TgtLib);
                 If Clone = Nil Then
                 Begin
-                    LogMsg('  [failed] ' + Comp.Name + ' (CloneFootprint returned nil)');
+                    LogMsg('  [failed] ' + RawName + ' (CloneFootprint returned nil)');
                     Inc(GSkipped);
                     Comp := Iter.NextPCBObject;
                     Continue;
@@ -529,7 +527,7 @@ Begin
                     LastTgtDoc.Modified := True;
 
                 Inc(GCopied);
-                LogMsg('  [COPY] ' + Comp.Name + ' ==> ' + NewName + ' -> ' + TgtFileName);
+                LogMsg('  [COPY] ' + RawName + ' ==> ' + NewName + ' -> ' + TgtFileName);
 
                 Comp := Iter.NextPCBObject;
             End;

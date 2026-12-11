@@ -60,6 +60,12 @@ DocumentUniqueId=
 [Generic_ScriptingSystem]
 StartProcName=RunClassify.pas>RunClassify
 
+[Generic_ScriptingSystemBreakpoints]
+ModuleName1=D:\Work\AD-library\ExportCompareList.pas
+Line1=192
+Condition1=
+Enabled1=True
+
 [OutputGroup1]
 Name=Netlist Outputs
 Description=
